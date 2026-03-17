@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Devil 😈</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --secondary: #70a1ff;
+            --bg: #0f0c29;
+            --light: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hidden { display: none; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--primary); font-size: 2.8rem; margin-bottom: 5px; }
+        h2 { color: var(--secondary); margin-top: 0; }
+        h3 { color: #fff; opacity: 0.9; font-weight: 300; }
+
+        /* Buttons */
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.5);
+            margin-top: 25px;
+            transition: all 0.3s ease;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        /* Modernized Memories Images */
+        .memories { margin: 30px 0; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+        .memories img {
+            width: 150px; /* Reduced width for circular look */
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%; /* Making images circular */
+            border: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .memories img:hover { transform: scale(1.05); border-color: var(--primary); }
+
+        /* Letter Styling */
+        #text {
+            font-style: italic;
+            line-height: 1.8;
+            min-height: 120px;
+            background: rgba(255,255,255,0.05);
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1rem;
+        }
+
+        .envelope-icon {
+            font-size: 90px;
+            cursor: pointer;
+            animation: float 2.5s infinite ease-in-out;
+            margin: 20px 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="start">
+        <h1>Hey Devil... 😈</h1>
+        <p>A little something just for you 😏🎁</p>
+        <button onclick="openEnvelope()">Tap to Reveal</button>
+    </div>
+
+    <div id="envelope" class="hidden">
+        <div class="envelope-icon" onclick="openLetter()">💌</div>
+        <p>You have a special delivery!</p>
+        <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 0;">(Tap the envelope to open)</p>
+    </div>
+
+    <div id="letter" class="hidden">
+        <h2>Hey Bestie 😈</h2>
+        <p id="text"></p>
+
+        <div class="memories">
+            <h3>Our Vibes ✨</h3>
+            
+            <img src="https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=400&auto=format&fit=crop" alt="Bestie Birthday Vibes">
+            
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=400&auto=format&fit=crop" alt="Candid Bestie Laughs">
+            
+            <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=400&auto=format&fit=crop" alt="Besties Sharing a Moment">
+
+            <p>Every moment with you is an adventure! 🤝💖</p>
+        </div>
+
+        <button onclick="showFinal()">Continue ✨</button>
+    </div>
+
+    <div id="final" class="hidden">
+        <h1>🎉 Happy Birthday! 🎂</h1>
+        <p>You are one of the most special persons in my life. The world is better with you in it 🤝💖</p>
+        <p>Stay wild, Devil! 😈</p>
+        <button onclick="location.reload()">See Surprise Again ❤️</button>
+    </div>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-happyrock.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const music = document.getElementById('bgMusic');
+    // Set volume lower for best experience
+    music.volume = 0.3; 
+
+    const message = "Happy Birthday to my favorite troublemaker! 😈 You're the one who knows all my secrets and still sticks around. May your day be filled with cake, chaos, laughter, and everything you love! Cheers to another year of friendship! 🥂✨";
+    let index = 0;
+
+    function openEnvelope() {
+        document.getElementById('start').classList.add('hidden');
+        document.getElementById('envelope').classList.remove('hidden');
+        // Music starts after first user interaction (browser policy)
+        music.play().catch(e => console.log("Music blocked until user interacts"));
+    }
+
+    function openLetter() {
+        document.getElementById('envelope').classList.add('hidden');
+        document.getElementById('letter').classList.remove('hidden');
+        // Start typing effect only when letter is revealed
+        if (index === 0) {
+            typeWriter();
+        }
+    }
+
+    function typeWriter() {
+        if (index < message.length) {
+            document.getElementById("text").innerHTML += message.charAt(index);
+            index++;
+            setTimeout(typeWriter, 50); // Speed of typing
+        }
+    }
+
+    function showFinal() {
+        document.getElementById('letter').classList.add('hidden');
+        document.getElementById('final').classList.remove('hidden');
+        
+        // Confetti Burst!
+        var duration = 6 * 1000;
+        var animationEnd = Date.now() + duration;
+        var defaults = { startVelocity: 40, spread: 360, ticks: 100, zIndex: 0 };
+
+        function randomInRange(min, max) {
+            return Math.random() * (max - min) + min;
+        }
+
+        var interval = setInterval(function() {
+            var timeLeft = animationEnd - Date.now();
+            if (timeLeft <= 0) return clearInterval(interval);
+            var particleCount = 70 * (timeLeft / duration);
+            // Multi-source confetti for mobile impact
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.2), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.8, 0.9), y: Math.random() - 0.2 } }));
+            confetti(Object.assign({}, defaults, { particleCount, origin: { x: 0.5, y: Math.random() - 0.2 } }));
+        }, 250);
+    }
+</script>
+</body>
+</html>
